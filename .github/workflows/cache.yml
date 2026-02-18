@@ -1,0 +1,29 @@
+name: Cache Test
+
+on:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  cache-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache dependencies
+        id: cache-step
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/test-cache
+          key: cache-1d1fbaf
+
+      - name: prime-cache-1d1fbaf
+        run: |
+          if [ "${{ steps.cache-step.outputs.cache-hit }}" == "true" ]; then
+            echo "Cache hit"
+          else
+            echo "Cache miss"
+          fi
